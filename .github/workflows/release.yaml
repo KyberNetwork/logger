@@ -1,6 +1,7 @@
 name: 'Release'
 
-permissions: write-all
+permissions:
+  contents: read
 
 on:
   workflow_dispatch:
@@ -19,11 +20,11 @@ on:
 
 jobs:
   release:
-    uses: KyberNetwork/service-framework/.github/workflows/release.yaml@main
+    uses: KyberNetwork/public-workflows/.github/workflows/release.yaml@08eacd51b7793a91b8808f3ed1ece9780813ac21 # v1.0.0
+    permissions:
+      contents: write
     with:
       service: ${{ github.event.repository.name }}
       service_name: Logger
       version_bump: ${{ inputs.version_bump }}
       version: ${{ inputs.version }}
-      runs-on: ubuntu-latest
-    secrets: inherit
